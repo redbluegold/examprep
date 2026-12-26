@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYPCOEI FY 9.0+ SGPA Study Tracker</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D1117'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%2358A6FF' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='system-ui,sans-serif' font-size='28' font-weight='700' fill='%233FB950'%3E9%2B%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0A0A0B;
+  --surface: #111113;
+  --surface-2: #18181B;
+  --surface-hover: #202024;
+  --border: #26262A;
+  --border-strong: #3A3A40;
+  --text: #F4F4F5;
+  --text-2: #A1A1AA;
+  --muted: #71717A;
+  --accent: #E4E4E7;
+  --accent-soft: rgba(244, 244, 245, 0.10);
+  --green: #4ADE80;
+  --green-soft: rgba(74, 222, 128, 0.10);
+  --amber: #FBBF24;
+  --amber-soft: rgba(251, 191, 36, 0.10);
+  --red: #F87171;
+  --red-soft: rgba(248, 113, 113, 0.10);
+  --exam-bg: #141417;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --radius: 8px;
+  --radius-sm: 6px;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F6F8FA;
+  --surface: #FFFFFF;
+  --surface-2: #F0F4F8;
+  --surface-hover: #E7EEF5;
+  --border: #D8E0EA;
+  --border-strong: #BAC6D6;
+  --text: #0F172A;
+  --text-2: #334155;
+  --muted: #64748B;
+  --accent: #1D4ED8;
+  --accent-soft: rgba(29, 78, 216, 0.10);
+  --green: #047857;
+  --green-soft: rgba(4, 120, 87, 0.10);
+  --amber: #B45309;
+  --amber-soft: rgba(180, 83, 9, 0.10);
+  --red: #DC2626;
+  --red-soft: rgba(220, 38, 38, 0.10);
+  --exam-bg: #F1F5FB;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 18px 64px;
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green);
+  letter-spacing: 0.03em;
+}
+
+.brand p {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--accent); color: #0B1220; border-color: transparent; font-weight: 600; }
+html[data-theme="light"] .btn-primary { color: #FFFFFF; }
+.btn-primary:hover { opacity: 0.92; background: var(--accent); }
+.btn-danger { color: var(--red); border-color: var(--red-soft); }
+.btn-danger:hover { background: var(--red-soft); border-color: var(--red); }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+
+/* Timer Pill */
+.timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+.timer-display {
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 46px;
+  text-align: center;
+}
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.kpi-label {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.kpi-value {
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 4px;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--text-2);
+  margin-top: 4px;
+}
+
+.progress-track {
+  height: 7px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--text);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 6px;
+  border-radius: var(--radius);
+  margin-bottom: 18px;
+}
+
+.tab-btn {
+  flex: 1 1 auto;
+  padding: 9px 14px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tab-btn:hover { color: var(--text); background: var(--surface-2); }
+.tab-btn.active { background: var(--accent-soft); color: var(--accent); }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Exam Date Manager Bar */
+.exam-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.exam-bar-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.exam-bar-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.exam-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exam-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.exam-item {
+  background: var(--surface-2);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exam-item-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.exam-item-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.exam-item-day {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+input[type="date"], input[type="number"], input[type="text"], select {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+}
+
+input[type="date"]:focus, input[type="number"]:focus, input[type="text"]:focus, select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.overlap-alert {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--amber-soft);
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  font-size: 12.5px;
+  display: none;
+}
+
+.overlap-alert.show { display: block; }
+
+/* Filter Bar */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pill:hover { border-color: var(--border-strong); color: var(--text); }
+.pill.active { background: var(--accent); color: #0B1220; border-color: var(--accent); font-weight: 600; }
+html[data-theme="light"] .pill.active { color: #FFFFFF; }
+
+/* Day Cards */
+.phase-heading {
+  margin: 18px 0 10px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+
+.day-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  transition: border-color 0.15s;
+}
+
+.day-card.is-today {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.day-card.is-exam {
+  background: var(--exam-bg);
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+
+.day-card.is-done {
+  opacity: 0.72;
+}
+
+.day-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.day-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+.tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.tag-today { background: var(--accent); color: #0B1220; }
+html[data-theme="light"] .tag-today { color: #FFFFFF; }
+.tag-exam { background: var(--amber-soft); color: var(--amber); }
+.tag-light { background: var(--green-soft); color: var(--green); }
+.tag-full { background: var(--accent-soft); color: var(--accent); }
+.tag-count { background: var(--surface-2); color: var(--muted); font-family: ui-monospace, monospace; }
+
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.slot-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.slot-check:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+.slot-check.checked { border-color: var(--green); background: var(--green-soft); }
+.slot-check.checked .slot-text { text-decoration: line-through; color: var(--muted); }
+
+.slot-check input[type="checkbox"] {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.slot-meta {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.slot-text {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+/* Submissions Checklist */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.card h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.card-desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  margin-bottom: 8px;
+}
+
+.checklist-item.checked {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.checklist-item label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  flex: 1;
+}
+
+.checklist-item input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--green);
+  flex-shrink: 0;
+}
+
+.checklist-item.checked .cl-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.cl-title { font-weight: 600; font-size: 13.5px; }
+.cl-sub { font-size: 12px; color: var(--muted); }
+
+.add-task-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* SGPA Table */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th, td {
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.num-input {
+  width: 70px !important;
+  text-align: center;
+  font-family: ui-monospace, monospace;
+}
+
+.grade-badge {
+  display: inline-block;
+  min-width: 34px;
+  text-align: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.grade-o { background: var(--green-soft); color: var(--green); }
+.grade-ap { background: var(--accent-soft); color: var(--accent); }
+.grade-a { background: var(--amber-soft); color: var(--amber); }
+.grade-f { background: var(--red-soft); color: var(--red); }
+
+/* Resources Grid */
+.res-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.res-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.res-card h3 {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  color: var(--accent);
+}
+
+.res-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.res-list li {
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.res-list a {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.res-list a:hover { color: var(--accent); }
+
+/* Modal & Toast */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 20px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: var(--shadow);
+}
+
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal p { margin: 0 0 16px; font-size: 13.5px; color: var(--text-2); }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 60;
+}
+
+.toast.show { opacity: 1; transform: translateY(0); }
+
+
+.sync-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; text-align: left; }
+.sync-field label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+.sync-field input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+}
+.sync-field input:focus { outline: none; border-color: var(--text); }
+.sync-help { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px; }
+.sync-status-line { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); }
+.btn-sync-on { border-color: var(--text); color: var(--text); }
+
+@media (max-width: 900px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .slots-grid { grid-template-columns: 1fr; }
+  .res-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  .exam-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .topbar-actions, .tabs, .filter-row, .add-task-form, .exam-presets { display: none !important; }
+  body { background: #FFFFFF; color: #000000; }
+  .tab-panel { display: block !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>DYPCOEI FY Study Tracker <span class="brand-badge">9.0+ SGPA</span></h1>
+      <p>Sem I (R-25) &middot; Mon&ndash;Sat 9:00 AM&ndash;4:15 PM College &middot; Auto-saves in your browser</p>
+    </div>
+    <div class="topbar-actions">
+      <div class="timer-pill" title="45-minute focus sprint timer">
+        <span class="timer-display" id="timerDisplay">45:00</span>
+        <button class="btn btn-sm" id="timerStartBtn" type="button">Start</button>
+        <button class="btn btn-sm" id="timerModeBtn" type="button">Break</button>
+        <button class="btn btn-sm" id="timerResetBtn" type="button">Reset</button>
+      </div>
+      <button class="btn" id="syncBtn" type="button" title="Sync across laptop and mobile via private GitHub Gist">Sync: Off</button>
+      <button class="btn" id="themeToggleBtn" type="button">Light Mode</button>
+      <button class="btn" id="exportBtn" type="button">Export</button>
+      <label class="btn" for="importFileInput">Import</label>
+      <input type="file" id="importFileInput" accept="application/json" style="display:none;">
+      <button class="btn btn-danger" id="resetBtn" type="button">Reset</button>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Days to First Exam</div>
+      <div class="kpi-value" id="kpiCountdown">--</div>
+      <div class="kpi-sub" id="kpiFirstExamSub">Loading exam dates...</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Study Sprints Done</div>
+      <div class="kpi-value" id="kpiSprints">0 / 0</div>
+      <div class="progress-track"><div class="progress-fill" id="kpiSprintsBar" style="width:0%"></div></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">TW &amp; Lab Submissions</div>
+      <div class="kpi-value" id="kpiSubmissions">0 / 8</div>
+      <div class="progress-track"><div class="progress-fill" id="kpiSubsBar" style="width:0%"></div></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Projected SGPA (R-25)</div>
+      <div class="kpi-value" id="kpiSgpa">9.27</div>
+      <div class="kpi-sub" id="kpiSgpaSub">Target: &ge; 9.00 (198 / 220 pts)</div>
+    </div>
+  </section>
+
+  <section class="exam-bar">
+    <div class="exam-bar-head">
+      <h2>Final Exam Dates (Editable &mdash; Updates Schedule &amp; Countdown Live)</h2>
+      <div class="exam-presets">
+        <button class="btn btn-sm" id="presetOriginalBtn" type="button">Original (Jan 11&ndash;15)</button>
+        <button class="btn btn-sm btn-primary" id="presetPreponedBtn" type="button">Prepone to Jan 9&ndash;13</button>
+      </div>
+    </div>
+    <div class="exam-grid" id="examDateGrid"></div>
+    <div class="overlap-alert" id="overlapAlert"></div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="schedule" type="button">Daily Schedule &amp; Checklist</button>
+    <button class="tab-btn" data-tab="submissions" type="button">Submissions &amp; TW (8 Cr)</button>
+    <button class="tab-btn" data-tab="sgpa" type="button">R-25 SGPA Calculator</button>
+    <button class="tab-btn" data-tab="resources" type="button">Prerequisites &amp; Resources</button>
+  </nav>
+
+  <!-- TAB 1: SCHEDULE -->
+  <section class="tab-panel active" id="panel-schedule">
+    <div class="filter-row">
+      <div class="pills" id="scheduleFilters">
+        <button class="pill active" data-filter="all" type="button">All Days</button>
+        <button class="pill" data-filter="upcoming" type="button">Today &amp; Upcoming</button>
+        <button class="pill" data-filter="incomplete" type="button">Incomplete</button>
+        <button class="pill" data-filter="Phase 1" type="button">Phase 1</button>
+        <button class="pill" data-filter="Phase 2" type="button">Phase 2</button>
+        <button class="pill" data-filter="Phase 3" type="button">Phase 3</button>
+        <button class="pill" data-filter="Phase 4" type="button">Phase 4</button>
+        <button class="pill" data-filter="Exams" type="button">Exam Days</button>
+      </div>
+      <button class="btn btn-sm" id="jumpTodayBtn" type="button">Jump to Today</button>
+    </div>
+    <div id="scheduleContainer"></div>
+  </section>
+
+  <!-- TAB 2: SUBMISSIONS -->
+  <section class="tab-panel" id="panel-submissions">
+    <div class="card">
+      <h2>Non-Negotiable CCE, Notebook &amp; Term Work Checklist</h2>
+      <p class="card-desc">Your 7 Lab/TW courses account for 8 of 22 credits (36.4% of SGPA). Locking O (10) across all 8 credits gives you 80/220 points before theory exams even start.</p>
+      <div id="submissionsList"></div>
+      <form class="add-task-form" id="addTaskForm">
+        <input type="text" id="newTaskInput" placeholder="Add a custom task (e.g., Print Maths formula sheet, Ask ma'am for MEE CCE_1 marks)..." required>
+        <button class="btn btn-primary" type="submit">Add Task</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- TAB 3: SGPA CALCULATOR -->
+  <section class="tab-panel" id="panel-sgpa">
+    <div class="card">
+      <h2>DYPCOEI R-25 Live SGPA &amp; SEE Target Simulator</h2>
+      <p class="card-desc">Formula: CCE (50) = CCE_1 (max 12.5) + CCE_2&ndash;5 (max 37.5). SEE = 50. Minimum 20/50 required separately in CCE and SEE. Edit any score as your ERP updates.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Theory Course</th>
+              <th>Cr</th>
+              <th>CCE_1 (/12.5)</th>
+              <th>CCE_2&ndash;5 (/37.5)</th>
+              <th>SEE (/50)</th>
+              <th>Total</th>
+              <th>Grade</th>
+              <th>Pts</th>
+            </tr>
+          </thead>
+          <tbody id="theorySgpaBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Term Work &amp; Lab Courses (8 Credits)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Lab / Term Work Course</th>
+              <th>Cr</th>
+              <th>Target Grade</th>
+              <th>Pts</th>
+            </tr>
+          </thead>
+          <tbody id="twSgpaBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: RESOURCES -->
+  <section class="tab-panel" id="panel-resources">
+    <div class="res-grid">
+      <div class="res-card">
+        <h3>Linear Algebra &amp; Calculus (FYBSC101T) &mdash; Direct Links</h3>
+        <ul class="res-list">
+          <li><a href="https://tutorial.math.lamar.edu/pdf/common_derivatives_integrals.pdf" target="_blank" rel="noopener">Paul's Notes: Common Derivatives &amp; Integrals (PDF)</a> &mdash; Quick formula sheet.</li>
+          <li><a href="https://www.khanacademy.org/math/calculus-1" target="_blank" rel="noopener">Khan Academy: Calculus 1 (Units 1&ndash;3)</a> &mdash; Limits, derivative &amp; chain rule drills.</li>
+          <li><a href="https://www.khanacademy.org/math/ap-calculus-bc/bc-integration-new/bc-6-11/a/integration-by-parts-review" target="_blank" rel="noopener">Khan Academy: Integration by Parts Walkthrough</a> &mdash; Essential for Fourier series.</li>
+          <li><a href="https://tutorial.math.lamar.edu/classes/calci/lhospitalsrule.aspx" target="_blank" rel="noopener">Paul's Notes: L'Hospital's Rule &amp; Indeterminate Forms</a> &mdash; Unit 3 direct prep.</li>
+          <li><a href="https://tutorial.math.lamar.edu/classes/calciii/partialderivatives.aspx" target="_blank" rel="noopener">Paul's Notes: Partial Derivatives</a> &amp; <a href="https://www.khanacademy.org/math/multivariable-calculus" target="_blank" rel="noopener">Khan Multivariable (Units 2&ndash;3)</a> &mdash; Units 4&ndash;5.</li>
+          <li><a href="https://www.khanacademy.org/math/linear-algebra" target="_blank" rel="noopener">Khan Academy: Linear Algebra</a> &amp; <a href="https://ncert.nic.in/textbook.php?lemh1=0-6" target="_blank" rel="noopener">NCERT Class 12 Maths PDFs</a> &mdash; Matrices &amp; determinants.</li>
+          <li><a href="https://openstax.org/details/books/calculus-volume-1" target="_blank" rel="noopener">OpenStax Calculus Vol. 1</a> &amp; <a href="https://www.youtube.com/playlist?list=PLbRMhDVUMngeVrxtbBz-n8HvP8KAWBpI5&amp;si=3xAONJdT2ph_jcvG" target="_blank" rel="noopener">Official Syllabus Playlist</a>.</li>
+        </ul>
+      </div>
+      <div class="res-card">
+        <h3>Modern Electrical Engg. (FYESC105T) &mdash; Direct Links</h3>
+        <ul class="res-list">
+          <li><a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-2/voltage-current-resistance-relate/" target="_blank" rel="noopener">Ohm's Law</a> &amp; <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-5/simple-series-circuits/" target="_blank" rel="noopener">Series Circuits</a> &mdash; Core DC foundation.</li>
+          <li><a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-6/kirchhoffs-voltage-law-kvl/" target="_blank" rel="noopener">Kirchhoff's Voltage Law (KVL)</a> &amp; <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-6/kirchhoffs-current-law-kcl/" target="_blank" rel="noopener">Current Law (KCL)</a>.</li>
+          <li><a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/mesh-current-method/" target="_blank" rel="noopener">Mesh Current Method</a>, <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/superposition-theorem/" target="_blank" rel="noopener">Superposition</a> &amp; <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/delta-y-and-y-conversions/" target="_blank" rel="noopener">Star-Delta Conversions</a>.</li>
+          <li><a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-14/magnetic-units-of-measurement/" target="_blank" rel="noopener">Magnetic Circuits (MMF, Flux, Reluctance)</a> &mdash; Unit 2 base.</li>
+          <li><a href="https://www.allaboutcircuits.com/textbook/alternating-current/chpt-5/series-parallel-r-l-and-c/" target="_blank" rel="noopener">Series-Parallel R, L &amp; C</a> &amp; <a href="https://www.allaboutcircuits.com/textbook/alternating-current/chpt-11/power-resistive-reactive-ac-circuits/" target="_blank" rel="noopener">AC Power &amp; Power Factor</a> &mdash; Units 3&ndash;4.</li>
+          <li><a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">NCERT Class 12 Physics PDFs</a> &amp; <a href="https://nptel.ac.in/courses/108105112" target="_blank" rel="noopener">NPTEL Basic Electrical Tech</a>.</li>
+        </ul>
+      </div>
+      <div class="res-card">
+        <h3>Fundamentals of C Programming (FYPCC108T)</h3>
+        <ul class="res-list">
+          <li><a href="https://beej.us/guide/bgc/" target="_blank" rel="noopener">Beej's Guide to C Programming</a> &mdash; Free HTML &amp; A4 PDF reference.</li>
+          <li><a href="https://onlinecourses.nptel.ac.in/noc22_cs40/preview" target="_blank" rel="noopener">NPTEL Problem Solving Through Programming in C</a> &mdash; Official syllabus reference.</li>
+        </ul>
+      </div>
+      <div class="res-card">
+        <h3>GUI (FYESC106T) &amp; Chemistry (FYBSC103T)</h3>
+        <ul class="res-list">
+          <li><a href="https://realpython.com/python-gui-tkinter/" target="_blank" rel="noopener">Real Python: Tkinter GUI Tutorial</a> &mdash; Widgets, pack/grid/place, events.</li>
+          <li><a href="https://docs.python.org/3/library/tkinter.html" target="_blank" rel="noopener">Official Python Tkinter Docs</a> &mdash; Widget options &amp; StringVar reference.</li>
+          <li><a href="https://openstax.org/details/books/chemistry-2e" target="_blank" rel="noopener">OpenStax Chemistry 2e</a> &amp; <a href="https://nptel.ac.in/courses/113104082" target="_blank" rel="noopener">NPTEL Engineering Chemistry</a> &mdash; Units 1&ndash;5 base.</li>
+          <li><a href="https://www.dypcoei.edu.in/wp-content/uploads/2025/08/9.-Autonomous-Rules-and-Regulations-R-25.pdf" target="_blank" rel="noopener">DYPCOEI R-25 Official Rules &amp; Grading PDF</a> &mdash; CCE/SEE/SGPA regulations.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Reset Confirmation Modal -->
+<div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+  <div class="modal">
+    <h3 id="resetModalTitle">Reset All Saved Progress?</h3>
+    <p>This will clear your checked study sprints, custom tasks, edited exam dates, and SGPA edits, restoring the default Dec 26 &ndash; Jan 15 plan.</p>
+    <div class="modal-actions">
+      <button class="btn" id="cancelResetBtn" type="button">Cancel</button>
+      <button class="btn btn-danger" id="confirmResetBtn" type="button">Yes, Reset All</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+  <div class="modal" style="max-width: 460px;">
+    <h3 id="syncModalTitle">Cross-Device Sync (Private GitHub Gist)</h3>
+    <p class="sync-help">Your token stays only in this browser's localStorage (never in the HTML). Create a classic or fine-grained GitHub token with <strong>Gist</strong> read/write access. Leave Gist ID blank on your first device to auto-create a private Gist, then paste that same Gist ID + token on your phone.</p>
+    <div class="sync-status-line" id="syncStatusLine">Status: Not connected (saving locally only)</div>
+    <div class="sync-field">
+      <label for="syncTokenInput">GitHub Token (Gist permission)</label>
+      <input type="password" id="syncTokenInput" placeholder="ghp_... or github_pat_..." autocomplete="off">
+    </div>
+    <div class="sync-field">
+      <label for="syncGistIdInput">Private Gist ID (optional on first device)</label>
+      <input type="text" id="syncGistIdInput" placeholder="Leave blank to auto-create, or paste existing ID" autocomplete="off">
+    </div>
+    <div class="modal-actions" style="flex-wrap: wrap;">
+      <button class="btn" id="syncDisconnectBtn" type="button">Disconnect</button>
+      <button class="btn" id="syncPullBtn" type="button">Pull Now</button>
+      <button class="btn" id="syncCloseBtn" type="button">Close</button>
+      <button class="btn btn-primary" id="syncSaveBtn" type="button">Save &amp; Sync</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'dypcoei_fy_study_tracker_v3';
+
+  const DEFAULT_EXAMS = [
+    { id: 'maths', code: 'FYBSC101T', name: 'Linear Algebra & Calculus', date: '2027-01-11', prep: 'Rest 1h -> Chem numericals (Calorific, Beer\'s, EDTA)', recap: 'Chem diagrams (Li-ion, polymers, corrosion)' },
+    { id: 'chem',  code: 'FYBSC103T', name: 'Modern Engg. Chemistry',    date: '2027-01-12', prep: 'Rest 1h -> MEE U1-3 (KVL/KCL, Magnetic, AC)', recap: 'MEE U4-5 (RLC, 3-ph, Transformer, Motors)' },
+    { id: 'mee',   code: 'FYESC105T', name: 'Modern Electrical Engg.',   date: '2027-01-13', prep: 'Rest 1h -> GUI U1-3 (Principles, Tkinter widgets)', recap: 'GUI U4-5 (Menus, dialogs, Canvas, forms)' },
+    { id: 'gui',   code: 'FYESC106T', name: 'Graphical User Interface',  date: '2027-01-14', prep: 'Rest 1h -> FCP U1-3 (Operators, loops, switch)', recap: 'FCP U4-5 (Arrays, strings, recursion, structs)' },
+    { id: 'fcp',   code: 'FYPCC108T', name: 'Fundamentals of C Prog.',   date: '2027-01-15', prep: 'Semester I Theory Exams Complete!', recap: 'Prep Practical / Oral SEE (Week 19)' }
+  ];
+
+  const STUDY_DAYS = [
+    { date: '2026-12-26', phase: 'Phase 1', phaseTitle: 'Phase 1: MEE Units 1-5 & Notes + Maths Units 3-5', tag: 'Light Day', slots: [
+      { id: 'd26_1', label: 'Morning / Outing',       text: 'Light / Outing Day — prep MEE Lab sign-off & notebooks' },
+      { id: 'd26_2', label: '45-Min Sprint 1',        text: 'MEE Prereq + U1: Ohm\'s law, KVL/KCL, star-delta, Superposition' },
+      { id: 'd26_3', label: '45-Min Sprint 2',        text: 'Maths Prereq (diff/int rules) + test GCC & Python Tkinter' }
+    ]},
+    { date: '2026-12-27', phase: 'Phase 1', tag: 'Full Day', slots: [
+      { id: 'd27_1', label: 'Morning (9 AM-12 PM)',   text: 'MEE U1-2: Mesh/Superposition, magnetic circuits, Faraday, inductance + U1-2 notes' },
+      { id: 'd27_2', label: 'Afternoon (2-5 PM)',     text: 'Maths U3: Rolle, MVT, Taylor, L\'Hospital, Fourier series + U3 Tut' },
+      { id: 'd27_3', label: 'Night (9:15-10:45 PM)',  text: 'MEE U3: AC fundamentals (RMS, avg, phasors, pure R/L/C) + U3 notes' }
+    ]},
+    { date: '2026-12-28', phase: 'Phase 1', tag: '', slots: [
+      { id: 'd28_1', label: 'College Free / Morning', text: 'Finish MEE U1-3 notes + remaining Maths U3 Tut sums' },
+      { id: 'd28_2', label: 'Evening (5:15-7:45 PM)', text: 'Maths U4: Partial derivatives, Euler\'s theorem, composite & total + U4 Tut' },
+      { id: 'd28_3', label: 'Night (9:15-10:45 PM)',  text: 'MEE U4: RL/RC/RLC, power factor, 3-ph, tariff + U4 notes' }
+    ]},
+    { date: '2026-12-29', phase: 'Phase 1', tag: '', slots: [
+      { id: 'd29_1', label: 'College Free / Morning', text: 'Write MEE U5 notes + Maths U4 Tut check' },
+      { id: 'd29_2', label: 'Evening (5:15-7:45 PM)', text: 'Maths U5: Jacobian, errors, maxima/minima & Lagrange + U5 Tut' },
+      { id: 'd29_3', label: 'Night (9:15-10:45 PM)',  text: 'MEE U5: 1-ph transformer + IM, DC, Stepper, BLDC motors' }
+    ]},
+    { date: '2026-12-30', phase: 'Phase 2', phaseTitle: 'Phase 2: Finish Maths U1-2 + Clear FCP & GUI Labs', tag: '', slots: [
+      { id: 'd30_1', label: 'College Free / Morning', text: 'Submit full MEE U1-5 notebook to ma\'am; MEE Lab sign-off' },
+      { id: 'd30_2', label: 'Evening (5:15-7:45 PM)', text: 'Maths U1: Matrix rank, Gauss elim, linear dep., orthogonal + U1 Tut' },
+      { id: 'd30_3', label: 'Night (9:15-10:45 PM)',  text: 'FCP U1-2 + Labs 1-3: Tokens, operators + 3 C programs' }
+    ]},
+    { date: '2026-12-31', phase: 'Phase 2', tag: '', slots: [
+      { id: 'd31_1', label: 'College Free / Morning', text: 'Finish Maths U1-2 Tut prep; start GUI U3 notes' },
+      { id: 'd31_2', label: 'Evening (5:15-7:45 PM)', text: 'Maths U2: Eigenvalues, Cayley-Hamilton, diagonalization, quad. forms + U2 Tut' },
+      { id: 'd31_3', label: 'Night (9:15-10:45 PM)',  text: 'FCP U3-4 + Labs 4-5: if/switch, loops, arrays, strings + 2 C labs' }
+    ]},
+    { date: '2027-01-01', phase: 'Phase 2', tag: '', slots: [
+      { id: 'j01_1', label: 'College Free / Morning', text: 'Submit all Maths Tutorials (U1-U5); write GUI U3-4 notes' },
+      { id: 'j01_2', label: 'Evening (5:15-7:45 PM)', text: 'FCP U5 + Lab 6: Functions, recursion, structs + submit FCP Lab' },
+      { id: 'j01_3', label: 'Night (9:15-10:45 PM)',  text: 'GUI U1-3 + Labs 1-4: CLI vs GUI, widgets, Grid/Pack, Login & Calc' }
+    ]},
+    { date: '2027-01-02', phase: 'Phase 3', phaseTitle: 'Phase 3: Finish GUI + Full Chemistry Sprint + Weak-Spot Repair', tag: '', slots: [
+      { id: 'j02_1', label: 'College Free / Morning', text: 'Finish GUI U5 notes; confirm Design Thinking & Comm TW' },
+      { id: 'j02_2', label: 'Evening (5:15-7:45 PM)', text: 'GUI U4-5 + Labs 5-8: Menus, dialogs, Reg Form, Canvas + submit GUI Lab' },
+      { id: 'j02_3', label: 'Night (9:15-10:45 PM)',  text: 'Chem U1-2: Calorific (Bomb/Boy\'s), coal, Li-ion, conductometry, pH, UV-Vis' }
+    ]},
+    { date: '2027-01-03', phase: 'Phase 3', tag: 'Full Day', slots: [
+      { id: 'j03_1', label: 'Morning (9 AM-12 PM)',   text: 'Chem U3-4: Polymers, Nanomaterials, EDTA hardness, boilers, Zeolite, RO/ED' },
+      { id: 'j03_2', label: 'Afternoon (2-5 PM)',     text: 'Chem U5: Dry/wet corrosion, Pilling-Bedworth, coatings + Chem numericals' },
+      { id: 'j03_3', label: 'Night (9:15-10:45 PM)',  text: 'Weak-Spot Repair: MEE U3-5 numericals + Maths Fourier/Lagrange' }
+    ]},
+    { date: '2027-01-04', phase: 'Phase 3', tag: '', slots: [
+      { id: 'j04_1', label: 'College Free / Morning', text: 'Final check on all 7 TW/Lab sign-offs on ERP' },
+      { id: 'j04_2', label: 'Evening (5:15-7:45 PM)', text: 'Coding Dry-Run: Hand-write 6 C & 4 Tkinter snippets + GUI recap' },
+      { id: 'j04_3', label: 'Night (9:15-10:45 PM)',  text: '1-page formula sheets: Maths, MEE & Chem' }
+    ]},
+    { date: '2027-01-05', phase: 'Phase 4', phaseTitle: 'Phase 4: Timed 50-Mark SEE Mocks & Pre-Exam Taper', tag: '', slots: [
+      { id: 'j05_1', label: 'College Free / Morning', text: 'MEE diagrams & formula quick check' },
+      { id: 'j05_2', label: 'Evening (5:15-7:45 PM)', text: 'Timed Mock 1 (2h): MEE 50-mark paper + error log' },
+      { id: 'j05_3', label: 'Night (9:15-10:45 PM)',  text: 'Timed Mock 2 (2h): FCP & GUI rapid drill' }
+    ]},
+    { date: '2027-01-06', phase: 'Phase 4', tag: '', slots: [
+      { id: 'j06_1', label: 'College Free / Morning', text: 'Fix Mock 1-2 errors + MEE weak numericals' },
+      { id: 'j06_2', label: 'Evening (5:15-7:45 PM)', text: 'Timed Mock 3 (2h): Chemistry 50-mark paper' },
+      { id: 'j06_3', label: 'Night (9:15-10:45 PM)',  text: 'Fix Chem numerical errors + quick diagram pass' }
+    ]},
+    { date: '2027-01-07', phase: 'Phase 4', tag: '', slots: [
+      { id: 'j07_1', label: 'College Free / Morning', text: 'Maths formula sheet & theorem review' },
+      { id: 'j07_2', label: 'Evening (5:15-7:45 PM)', text: 'Timed Mock 4 (2h): Maths 50-mark paper' },
+      { id: 'j07_3', label: 'Night (9:15-10:45 PM)',  text: 'Fix Maths mock errors (focus on Units 3-5 & Eigenvalues)' }
+    ]},
+    { date: '2027-01-08', phase: 'Phase 4', tag: 'Exam-Ready', slots: [
+      { id: 'j08_1', label: 'Morning',                text: 'Pack hall ticket, ID card & scientific calculator' },
+      { id: 'j08_2', label: 'Evening',                text: 'Paper 1 Taper: Formula sheet + 10 key sums' },
+      { id: 'j08_3', label: 'Night',                  text: 'Sleep by 10:30 PM (Exam-ready if preponed to Jan 9)' }
+    ]}
+  ];
+
+  const DEFAULT_SUBMISSIONS = [
+    { id: 'sub_chem', title: 'Chemistry Lab & Presentation (FYBSC103W)', sub: '1 Credit · 25 TW · Done — verify marks on ERP', done: true },
+    { id: 'sub_meelab', title: 'MEE Lab Sign-off (FYESC105W)', sub: '1 Credit · 25 TW · Close to done — finish & sign off', done: false },
+    { id: 'sub_meenote', title: 'MEE Full Notebook U1–U5 (Ma\'am\'s Check)', sub: 'Target submission: Wed, Dec 30', done: false },
+    { id: 'sub_mathtut', title: 'Maths Tutorials U3–U5 & U1–U2 (FYBSC101W)', sub: '1 Credit · 25 TW · U3–5 by Dec 29, U1–2 by Jan 1', done: false },
+    { id: 'sub_fcplab', title: 'FCP Lab: 6 C Programs (FYEPCC108W)', sub: '1 Credit · 25 TW · Submit by Sat, Jan 2', done: false },
+    { id: 'sub_guilab', title: 'GUI Notes U3–U5 + Practicals 1–8 (FYESC106W)', sub: '1 Credit · 25 TW · Submit by Sat, Jan 2', done: false },
+    { id: 'sub_dt', title: 'Design Thinking & Idea Lab TW (FYVSE110W)', sub: '1 Credit · 25 TW · Verify sign-off by Jan 4', done: false },
+    { id: 'sub_comm', title: 'Professional Communication Skills TW (FYAEC111W)', sub: '2 Credits · 50 TW · Verify sign-off by Jan 4', done: false }
+  ];
+
+  const DEFAULT_THEORY = [
+    { code: 'FYBSC101T', name: 'Linear Algebra & Calculus', cr: 4, cce1: 7,  cce25: 34, see: 39 },
+    { code: 'FYBSC103T', name: 'Modern Engg. Chemistry',    cr: 3, cce1: 6,  cce25: 34, see: 40 },
+    { code: 'FYESC105T', name: 'Modern Electrical Engg.',   cr: 2, cce1: 6.25, cce25: 34, see: 36 },
+    { code: 'FYESC106T', name: 'Graphical User Interface',  cr: 2, cce1: 7,  cce25: 34, see: 39 },
+    { code: 'FYPCC108T', name: 'Fundamentals of C Prog.',   cr: 3, cce1: 10, cce25: 34, see: 36 }
+  ];
+
+  const DEFAULT_TW = [
+    { code: 'FYBSC101W',  name: 'Linear Algebra & Calculus (Tut)', cr: 1, gp: 10 },
+    { code: 'FYBSC103W',  name: 'Modern Engg. Chemistry (Lab)',    cr: 1, gp: 10 },
+    { code: 'FYESC105W',  name: 'Modern Electrical Engg. (Lab)',   cr: 1, gp: 10 },
+    { code: 'FYESC106W',  name: 'Graphical User Interface (Lab)',  cr: 1, gp: 10 },
+    { code: 'FYEPCC108W', name: 'Fundamentals of C Prog. (Lab)',   cr: 1, gp: 10 },
+    { code: 'FYVSE110W',  name: 'Design Thinking & Idea Lab',      cr: 1, gp: 10 },
+    { code: 'FYAEC111W',  name: 'Professional Comm. Skills',       cr: 2, gp: 10 }
+  ];
+
+  function createDefaultState() {
+    return {
+      theme: 'dark',
+      checkedSlots: {},
+      examChecked: {},
+      exams: DEFAULT_EXAMS.map(e => ({ ...e })),
+      submissions: DEFAULT_SUBMISSIONS.map(s => ({ ...s })),
+      theory: DEFAULT_THEORY.map(t => ({ ...t })),
+      tw: DEFAULT_TW.map(t => ({ ...t })),
+      activeTab: 'schedule',
+      activeFilter: 'all'
+    };
+  }
+
+  function loadState() {
+    const fallback = createDefaultState();
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return {
+        ...fallback,
+        ...parsed,
+        exams: Array.isArray(parsed.exams) && parsed.exams.length === 5 ? parsed.exams : fallback.exams,
+        submissions: Array.isArray(parsed.submissions) ? parsed.submissions : fallback.submissions,
+        theory: Array.isArray(parsed.theory) && parsed.theory.length === 5 ? parsed.theory : fallback.theory,
+        tw: Array.isArray(parsed.tw) && parsed.tw.length === 7 ? parsed.tw : fallback.tw
+      };
+    } catch (err) {
+      return fallback;
+    }
+  }
+
+  let state = loadState();
+
+  function saveState(skipCloud) {
+    state.updatedAt = Date.now();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (err) {
+      // Ignore storage quota / sandbox restrictions gracefully
+    }
+    if (!skipCloud) scheduleCloudPush();
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  function getTodayISO() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function formatDateNice(iso) {
+    if (!iso) return 'Unset';
+    const parts = iso.split('-').map(Number);
+    const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+    return dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  }
+
+  function diffDays(fromISO, toISO) {
+    const a = fromISO.split('-').map(Number);
+    const b = toISO.split('-').map(Number);
+    const utcA = Date.UTC(a[0], a[1] - 1, a[2]);
+    const utcB = Date.UTC(b[0], b[1] - 1, b[2]);
+    return Math.round((utcB - utcA) / 86400000);
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.getElementById('themeToggleBtn').textContent = state.theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+  }
+
+  function calcGrade(cce1, cce25, see) {
+    const cce = (Number(cce1) || 0) + (Number(cce25) || 0);
+    const s = Number(see) || 0;
+    const total = Math.round((cce + s) * 10) / 10;
+    if (cce < 20 || s < 20 || total < 40) return { total, letter: 'F', gp: 0, cls: 'grade-f' };
+    if (total >= 90) return { total, letter: 'O', gp: 10, cls: 'grade-o' };
+    if (total >= 80) return { total, letter: 'A+', gp: 9, cls: 'grade-ap' };
+    if (total >= 70) return { total, letter: 'A', gp: 8, cls: 'grade-a' };
+    if (total >= 60) return { total, letter: 'B+', gp: 7, cls: 'grade-a' };
+    if (total >= 50) return { total, letter: 'B', gp: 6, cls: 'grade-a' };
+    return { total, letter: 'C', gp: 5, cls: 'grade-a' };
+  }
+
+  function computeSGPA() {
+    let pts = 0;
+    let failed = false;
+    state.theory.forEach(t => {
+      const g = calcGrade(t.cce1, t.cce25, t.see);
+      if (g.gp === 0) failed = true;
+      pts += t.cr * g.gp;
+    });
+    state.tw.forEach(w => {
+      pts += w.cr * (Number(w.gp) || 0);
+    });
+    return { pts, sgpa: (pts / 22).toFixed(2), failed };
+  }
+
+  function renderKPIs() {
+    const today = getTodayISO();
+    const sortedExams = [...state.exams].filter(e => e.date).sort((a, b) => a.date.localeCompare(b.date));
+    if (sortedExams.length > 0) {
+      const first = sortedExams[0];
+      const days = diffDays(today, first.date);
+      const countEl = document.getElementById('kpiCountdown');
+      if (days > 0) countEl.textContent = `${days} days`;
+      else if (days === 0) countEl.textContent = 'Today!';
+      else countEl.textContent = `Day ${Math.abs(days) + 1}`;
+      document.getElementById('kpiFirstExamSub').textContent = `Paper 1: ${first.code} (${formatDateNice(first.date)})`;
+    }
+
+    let totalSlots = 0;
+    let doneSlots = 0;
+    STUDY_DAYS.forEach(day => {
+      day.slots.forEach(s => {
+        totalSlots++;
+        if (state.checkedSlots[s.id]) doneSlots++;
+      });
+    });
+    const sprintPct = totalSlots ? Math.round((doneSlots / totalSlots) * 100) : 0;
+    document.getElementById('kpiSprints').textContent = `${doneSlots} / ${totalSlots}`;
+    document.getElementById('kpiSprintsBar').style.width = `${sprintPct}%`;
+
+    const totalSubs = state.submissions.length;
+    const doneSubs = state.submissions.filter(s => s.done).length;
+    const subPct = totalSubs ? Math.round((doneSubs / totalSubs) * 100) : 0;
+    document.getElementById('kpiSubmissions').textContent = `${doneSubs} / ${totalSubs}`;
+    document.getElementById('kpiSubsBar').style.width = `${subPct}%`;
+
+    const res = computeSGPA();
+    const sgpaEl = document.getElementById('kpiSgpa');
+    sgpaEl.textContent = res.sgpa;
+    sgpaEl.style.color = parseFloat(res.sgpa) >= 9.0 && !res.failed ? 'var(--green)' : 'var(--amber)';
+    document.getElementById('kpiSgpaSub').textContent = res.failed
+      ? `Check <20 CCE/SEE fail (${res.pts}/220 pts)`
+      : `${res.pts} / 220 credit pts (Need 198 for 9.00)`;
+  }
+
+  function renderExamEditor() {
+    const grid = document.getElementById('examDateGrid');
+    grid.innerHTML = '';
+    state.exams.forEach((ex, idx) => {
+      const box = document.createElement('div');
+      box.className = 'exam-item';
+      box.innerHTML = `
+        <div class="exam-item-code">${ex.code}</div>
+        <div class="exam-item-name">${ex.name}</div>
+        <input type="date" value="${ex.date}" data-exam-idx="${idx}" aria-label="Exam date for ${ex.name}">
+        <div class="exam-item-day">${formatDateNice(ex.date)} &middot; 11 AM&ndash;1 PM</div>
+      `;
+      grid.appendChild(box);
+    });
+
+    grid.querySelectorAll('input[type="date"]').forEach(inp => {
+      inp.addEventListener('change', (e) => {
+        const idx = Number(e.target.dataset.examIdx);
+        if (e.target.value) {
+          state.exams[idx].date = e.target.value;
+          saveState();
+          renderAll();
+          showToast(`Updated ${state.exams[idx].code} exam to ${formatDateNice(e.target.value)}`);
+        }
+      });
+    });
+
+    const earliest = [...state.exams].filter(e => e.date).sort((a, b) => a.date.localeCompare(b.date))[0];
+    const alertEl = document.getElementById('overlapAlert');
+    if (earliest && earliest.date <= '2027-01-08') {
+      alertEl.textContent = `Heads up: ${earliest.code} (${formatDateNice(earliest.date)}) now overlaps your Phase 4 mock window (Jan 6–8). Shift your final mocks 1–2 days earlier.`;
+      alertEl.classList.add('show');
+    } else if (earliest && earliest.date <= '2027-01-10') {
+      alertEl.textContent = `Preponed Mode Active: First exam is ${formatDateNice(earliest.date)} (${earliest.code}). Your schedule finishes syllabus + mocks by Jan 8, so you are still covered!`;
+      alertEl.classList.add('show');
+    } else {
+      alertEl.classList.remove('show');
+    }
+  }
+
+  function renderSchedule() {
+    const container = document.getElementById('scheduleContainer');
+    container.innerHTML = '';
+    const today = getTodayISO();
+    const filter = state.activeFilter;
+    let lastPhase = '';
+
+    const showStudy = filter !== 'Exams';
+    if (showStudy) {
+      STUDY_DAYS.forEach(day => {
+        if (filter === 'upcoming' && day.date < today) return;
+        if (filter.startsWith('Phase') && day.phase !== filter) return;
+        const doneCount = day.slots.filter(s => state.checkedSlots[s.id]).length;
+        const allDone = doneCount === day.slots.length;
+        if (filter === 'incomplete' && allDone) return;
+
+        if (day.phaseTitle && day.phase !== lastPhase) {
+          const ph = document.createElement('div');
+          ph.className = 'phase-heading';
+          ph.textContent = day.phaseTitle;
+          container.appendChild(ph);
+          lastPhase = day.phase;
+        }
+
+        const isToday = day.date === today;
+        const card = document.createElement('div');
+        card.className = `day-card${isToday ? ' is-today' : ''}${allDone ? ' is-done' : ''}`;
+        if (isToday) card.id = 'todayCard';
+
+        let tagHtml = '';
+        if (isToday) tagHtml += '<span class="tag tag-today">TODAY</span>';
+        if (day.tag === 'Light Day') tagHtml += '<span class="tag tag-light">Light / Outing</span>';
+        else if (day.tag === 'Full Day') tagHtml += '<span class="tag tag-full">Full Day</span>';
+        else if (day.tag) tagHtml += `<span class="tag tag-full">${day.tag}</span>`;
+
+        const slotsHtml = day.slots.map(s => {
+          const checked = !!state.checkedSlots[s.id];
+          return `
+            <label class="slot-check${checked ? ' checked' : ''}">
+              <input type="checkbox" data-slot-id="${s.id}" ${checked ? 'checked' : ''}>
+              <div>
+                <div class="slot-meta">${s.label}</div>
+                <div class="slot-text">${s.text}</div>
+              </div>
+            </label>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="day-head">
+            <div class="day-title">${formatDateNice(day.date)} ${tagHtml}</div>
+            <span class="tag tag-count">${doneCount}/${day.slots.length} done</span>
+          </div>
+          <div class="slots-grid">${slotsHtml}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Dynamic Exam Days Section
+    if (filter === 'all' || filter === 'upcoming' || filter === 'incomplete' || filter === 'Exams') {
+      const sortedExams = [...state.exams].sort((a, b) => a.date.localeCompare(b.date));
+      const visibleExams = sortedExams.filter(ex => {
+        if (filter === 'upcoming' && ex.date < today) return false;
+        if (filter === 'incomplete' && state.examChecked[ex.id]) return false;
+        return true;
+      });
+
+      if (visibleExams.length > 0) {
+        const ph = document.createElement('div');
+        ph.className = 'phase-heading';
+        ph.textContent = 'Final Exam Days (Live Dates — Edit Above Anytime)';
+        container.appendChild(ph);
+
+        visibleExams.forEach(ex => {
+          const done = !!state.examChecked[ex.id];
+          const isToday = ex.date === today;
+          const card = document.createElement('div');
+          card.className = `day-card is-exam${isToday ? ' is-today' : ''}${done ? ' is-done' : ''}`;
+          if (isToday) card.id = 'todayCard';
+          card.innerHTML = `
+            <div class="day-head">
+              <div class="day-title">${formatDateNice(ex.date)} <span class="tag tag-exam">EXAM &middot; 11 AM&ndash;1 PM</span>${isToday ? '<span class="tag tag-today">TODAY</span>' : ''}</div>
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:var(--text-2);">
+                <input type="checkbox" data-exam-done="${ex.id}" ${done ? 'checked' : ''} style="width:15px;height:15px;accent-color:var(--green);">
+                Paper Completed
+              </label>
+            </div>
+            <div class="slots-grid">
+              <div class="slot-check" style="cursor:default;">
+                <div>
+                  <div class="slot-meta">${ex.code}</div>
+                  <div class="slot-text"><strong>${ex.name}</strong></div>
+                </div>
+              </div>
+              <div class="slot-check" style="cursor:default;">
+                <div>
+                  <div class="slot-meta">Afternoon / Evening Prep</div>
+                  <div class="slot-text">${ex.prep}</div>
+                </div>
+              </div>
+              <div class="slot-check" style="cursor:default;">
+                <div>
+                  <div class="slot-meta">Night Recap</div>
+                  <div class="slot-text">${ex.recap}</div>
+                </div>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+    }
+
+    if (!container.children.length) {
+      container.innerHTML = '<div class="card"><p style="margin:0;color:var(--muted);">No items match this filter. Try switching back to <strong>All Days</strong>.</p></div>';
+    }
+
+    container.querySelectorAll('input[data-slot-id]').forEach(cb => {
+      cb.addEventListener('change', (e) => {
+        state.checkedSlots[e.target.dataset.slotId] = e.target.checked;
+        saveState();
+        renderKPIs();
+        renderSchedule();
+      });
+    });
+
+    container.querySelectorAll('input[data-exam-done]').forEach(cb => {
+      cb.addEventListener('change', (e) => {
+        state.examChecked[e.target.dataset.examDone] = e.target.checked;
+        saveState();
+        renderSchedule();
+      });
+    });
+  }
+
+  function renderSubmissions() {
+    const list = document.getElementById('submissionsList');
+    list.innerHTML = '';
+    state.submissions.forEach((item, idx) => {
+      const row = document.createElement('div');
+      row.className = `checklist-item${item.done ? ' checked' : ''}`;
+      row.innerHTML = `
+        <label>
+          <input type="checkbox" data-sub-idx="${idx}" ${item.done ? 'checked' : ''}>
+          <div>
+            <div class="cl-title">${item.title}</div>
+            ${item.sub ? `<div class="cl-sub">${item.sub}</div>` : ''}
+          </div>
+        </label>
+        ${item.custom ? `<button class="btn btn-sm btn-danger" type="button" data-del-sub="${idx}">Remove</button>` : ''}
+      `;
+      list.appendChild(row);
+    });
+
+    list.querySelectorAll('input[data-sub-idx]').forEach(cb => {
+      cb.addEventListener('change', (e) => {
+        const idx = Number(e.target.dataset.subIdx);
+        state.submissions[idx].done = e.target.checked;
+        saveState();
+        renderKPIs();
+        renderSubmissions();
+      });
+    });
+
+    list.querySelectorAll('button[data-del-sub]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const idx = Number(e.target.dataset.delSub);
+        state.submissions.splice(idx, 1);
+        saveState();
+        renderKPIs();
+        renderSubmissions();
+      });
+    });
+  }
+
+  function renderSGPATables() {
+    const tbody = document.getElementById('theorySgpaBody');
+    tbody.innerHTML = '';
+    state.theory.forEach((t, idx) => {
+      const g = calcGrade(t.cce1, t.cce25, t.see);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><code>${t.code}</code></td>
+        <td><strong>${t.name}</strong></td>
+        <td>${t.cr}</td>
+        <td><input class="num-input" type="number" min="0" max="12.5" step="0.5" value="${t.cce1}" data-th-idx="${idx}" data-field="cce1"></td>
+        <td><input class="num-input" type="number" min="0" max="37.5" step="0.5" value="${t.cce25}" data-th-idx="${idx}" data-field="cce25"></td>
+        <td><input class="num-input" type="number" min="0" max="50" step="1" value="${t.see}" data-th-idx="${idx}" data-field="see"></td>
+        <td><strong>${g.total}</strong></td>
+        <td><span class="grade-badge ${g.cls}">${g.letter}</span></td>
+        <td><strong>${t.cr * g.gp}</strong></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    tbody.querySelectorAll('input').forEach(inp => {
+      inp.addEventListener('input', (e) => {
+        const idx = Number(e.target.dataset.thIdx);
+        const field = e.target.dataset.field;
+        const max = Number(e.target.max);
+        let val = parseFloat(e.target.value);
+        if (isNaN(val) || val < 0) val = 0;
+        if (val > max) val = max;
+        state.theory[idx][field] = val;
+        saveState();
+        renderKPIs();
+        const row = e.target.closest('tr');
+        const g = calcGrade(state.theory[idx].cce1, state.theory[idx].cce25, state.theory[idx].see);
+        row.children[6].innerHTML = `<strong>${g.total}</strong>`;
+        row.children[7].innerHTML = `<span class="grade-badge ${g.cls}">${g.letter}</span>`;
+        row.children[8].innerHTML = `<strong>${state.theory[idx].cr * g.gp}</strong>`;
+      });
+    });
+
+    const twBody = document.getElementById('twSgpaBody');
+    twBody.innerHTML = '';
+    state.tw.forEach((w, idx) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><code>${w.code}</code></td>
+        <td>${w.name}</td>
+        <td>${w.cr}</td>
+        <td>
+          <select data-tw-idx="${idx}" style="width:110px;">
+            <option value="10" ${w.gp === 10 ? 'selected' : ''}>O (10)</option>
+            <option value="9" ${w.gp === 9 ? 'selected' : ''}>A+ (9)</option>
+            <option value="8" ${w.gp === 8 ? 'selected' : ''}>A (8)</option>
+            <option value="7" ${w.gp === 7 ? 'selected' : ''}>B+ (7)</option>
+          </select>
+        </td>
+        <td><strong>${w.cr * w.gp}</strong></td>
+      `;
+      twBody.appendChild(tr);
+    });
+
+    twBody.querySelectorAll('select').forEach(sel => {
+      sel.addEventListener('change', (e) => {
+        const idx = Number(e.target.dataset.twIdx);
+        state.tw[idx].gp = Number(e.target.value);
+        saveState();
+        renderKPIs();
+        renderSGPATables();
+      });
+    });
+  }
+
+  function applyTabsAndFilters() {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+    });
+    document.querySelectorAll('.tab-panel').forEach(panel => {
+      panel.classList.toggle('active', panel.id === `panel-${state.activeTab}`);
+    });
+    document.querySelectorAll('#scheduleFilters .pill').forEach(p => {
+      p.classList.toggle('active', p.dataset.filter === state.activeFilter);
+    });
+  }
+
+  function renderAll() {
+    applyTheme();
+    applyTabsAndFilters();
+    renderKPIs();
+    renderExamEditor();
+    renderSchedule();
+    renderSubmissions();
+    renderSGPATables();
+  }
+
+  // Event Listeners
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.activeTab = btn.dataset.tab;
+      saveState();
+      applyTabsAndFilters();
+    });
+  });
+
+  document.querySelectorAll('#scheduleFilters .pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      state.activeFilter = pill.dataset.filter;
+      saveState();
+      applyTabsAndFilters();
+      renderSchedule();
+    });
+  });
+
+  document.getElementById('jumpTodayBtn').addEventListener('click', () => {
+    state.activeFilter = 'all';
+    applyTabsAndFilters();
+    renderSchedule();
+    const el = document.getElementById('todayCard');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      showToast('Today is outside the Dec 26 – Jan 15 window.');
+    }
+  });
+
+  document.getElementById('presetOriginalBtn').addEventListener('click', () => {
+    const dates = ['2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14', '2027-01-15'];
+    state.exams.forEach((e, i) => { e.date = dates[i]; });
+    saveState();
+    renderAll();
+    showToast('Exam dates reset to Original (Jan 11–15, 2027)');
+  });
+
+  document.getElementById('presetPreponedBtn').addEventListener('click', () => {
+    const dates = ['2027-01-09', '2027-01-10', '2027-01-11', '2027-01-12', '2027-01-13'];
+    state.exams.forEach((e, i) => { e.date = dates[i]; });
+    saveState();
+    renderAll();
+    showToast('Exam dates preponed to Jan 9–13, 2027');
+  });
+
+  document.getElementById('addTaskForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('newTaskInput');
+    const text = input.value.trim();
+    if (!text) return;
+    state.submissions.push({ id: 'custom_' + Date.now(), title: text, sub: 'Custom task', done: false, custom: true });
+    input.value = '';
+    saveState();
+    renderKPIs();
+    renderSubmissions();
+    showToast('Task added to checklist');
+  });
+
+  document.getElementById('themeToggleBtn').addEventListener('click', () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    saveState();
+    applyTheme();
+  });
+
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'dypcoei-study-tracker-backup.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Backup JSON exported');
+  });
+
+  document.getElementById('importFileInput').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const imported = JSON.parse(reader.result);
+        state = { ...createDefaultState(), ...imported };
+        saveState();
+        renderAll();
+        showToast('Backup restored successfully');
+      } catch (err) {
+        showToast('Invalid JSON backup file');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+
+  // Reset Modal
+  const resetModal = document.getElementById('resetModal');
+  document.getElementById('resetBtn').addEventListener('click', () => resetModal.classList.add('open'));
+  document.getElementById('cancelResetBtn').addEventListener('click', () => resetModal.classList.remove('open'));
+  document.getElementById('confirmResetBtn').addEventListener('click', () => {
+    state = createDefaultState();
+    saveState();
+    resetModal.classList.remove('open');
+    renderAll();
+    showToast('All progress reset to defaults');
+  });
+
+  // 45-Minute Sprint Timer
+  let timerMode = 'focus';
+  let secondsLeft = 45 * 60;
+  let timerInterval = null;
+
+  function updateTimerUI() {
+    const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+    const s = String(secondsLeft % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    document.getElementById('timerStartBtn').textContent = timerInterval ? 'Pause' : 'Start';
+    document.getElementById('timerModeBtn').textContent = timerMode === 'focus' ? 'Break' : '45m';
+  }
+
+  document.getElementById('timerStartBtn').addEventListener('click', () => {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      updateTimerUI();
+      return;
+    }
+    timerInterval = setInterval(() => {
+      if (secondsLeft > 0) {
+        secondsLeft--;
+        updateTimerUI();
+      } else {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+        showToast(timerMode === 'focus' ? '45-min sprint complete! Take a 10-min break.' : 'Break finished! Ready for the next sprint.');
+      }
+    }, 1000);
+    updateTimerUI();
+  });
+
+  document.getElementById('timerModeBtn').addEventListener('click', () => {
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    timerMode = timerMode === 'focus' ? 'break' : 'focus';
+    secondsLeft = timerMode === 'focus' ? 45 * 60 : 10 * 60;
+    updateTimerUI();
+  });
+
+  document.getElementById('timerResetBtn').addEventListener('click', () => {
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    secondsLeft = timerMode === 'focus' ? 45 * 60 : 10 * 60;
+    updateTimerUI();
+  });
+
+
+  // Cross-Device Sync via Private GitHub Gist
+  const GIST_CFG_KEY = 'dypcoei_fy_gist_sync_cfg';
+  const GIST_FILENAME = 'dypcoei-study-tracker-state.json';
+  let syncPushTimer = null;
+
+  function loadSyncCfg() {
+    try {
+      const raw = localStorage.getItem(GIST_CFG_KEY);
+      return raw ? JSON.parse(raw) : { token: '', gistId: '' };
+    } catch (e) {
+      return { token: '', gistId: '' };
+    }
+  }
+
+  function saveSyncCfg(cfg) {
+    try { localStorage.setItem(GIST_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+  }
+
+  function setSyncUI(label, detail, connected) {
+    const btn = document.getElementById('syncBtn');
+    const line = document.getElementById('syncStatusLine');
+    if (btn) {
+      btn.textContent = label;
+      btn.classList.toggle('btn-sync-on', Boolean(connected));
+    }
+    if (line && detail) line.textContent = detail;
+  }
+
+  function applyRemoteState(parsed) {
+    const fallback = createDefaultState();
+    state = {
+      ...fallback,
+      ...parsed,
+      exams: Array.isArray(parsed.exams) && parsed.exams.length === 5 ? parsed.exams : fallback.exams,
+      submissions: Array.isArray(parsed.submissions) ? parsed.submissions : fallback.submissions,
+      theory: Array.isArray(parsed.theory) && parsed.theory.length === 5 ? parsed.theory : fallback.theory,
+      tw: Array.isArray(parsed.tw) && parsed.tw.length === 7 ? parsed.tw : fallback.tw
+    };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    renderAll();
+  }
+
+  async function pushToGist(silent) {
+    const cfg = loadSyncCfg();
+    if (!cfg.token) return false;
+    setSyncUI('Syncing...', 'Status: Pushing changes to private Gist...', true);
+    try {
+      const headers = {
+        'Authorization': 'Bearer ' + cfg.token.trim(),
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+      const payload = {
+        description: 'DYPCOEI FY Study Tracker State (Private)',
+        public: false,
+        files: { [GIST_FILENAME]: { content: JSON.stringify(state, null, 2) } }
+      };
+      const url = cfg.gistId
+        ? 'https://api.github.com/gists/' + encodeURIComponent(cfg.gistId.trim())
+        : 'https://api.github.com/gists';
+      const method = cfg.gistId ? 'PATCH' : 'POST';
+      const res = await fetch(url, { method, headers, body: JSON.stringify(payload) });
+      if (!res.ok) throw new Error('GitHub API ' + res.status);
+      const data = await res.json();
+      if (!cfg.gistId && data && data.id) {
+        cfg.gistId = data.id;
+        saveSyncCfg(cfg);
+        const idInput = document.getElementById('syncGistIdInput');
+        if (idInput) idInput.value = data.id;
+      }
+      const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      setSyncUI('Synced', 'Status: Connected · Last synced at ' + nowStr + ' (Gist: ' + cfg.gistId + ')', true);
+      if (!silent) showToast('Synced to private GitHub Gist');
+      return true;
+    } catch (err) {
+      setSyncUI('Sync Error', 'Status: Sync failed (' + err.message + '). Check token/Gist ID.', false);
+      if (!silent) showToast('Sync failed: ' + err.message);
+      return false;
+    }
+  }
+
+  async function pullFromGist(forceOverwrite, silent) {
+    const cfg = loadSyncCfg();
+    if (!cfg.token || !cfg.gistId) return false;
+    setSyncUI('Syncing...', 'Status: Checking private Gist for newer progress...', true);
+    try {
+      const res = await fetch('https://api.github.com/gists/' + encodeURIComponent(cfg.gistId.trim()), {
+        headers: {
+          'Authorization': 'Bearer ' + cfg.token.trim(),
+          'Accept': 'application/vnd.github+json'
+        }
+      });
+      if (!res.ok) throw new Error('GitHub API ' + res.status);
+      const data = await res.json();
+      const fileObj = data.files && (data.files[GIST_FILENAME] || Object.values(data.files)[0]);
+      if (fileObj && fileObj.content) {
+        const remote = JSON.parse(fileObj.content);
+        const remoteTs = Number(remote.updatedAt || 0);
+        const localTs = Number(state.updatedAt || 0);
+        if (forceOverwrite || remoteTs > localTs) {
+          applyRemoteState(remote);
+          if (!silent) showToast('Pulled latest progress from cloud');
+        } else if (localTs > remoteTs) {
+          await pushToGist(true);
+          return true;
+        }
+      }
+      const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      setSyncUI('Synced', 'Status: Connected · Up to date at ' + nowStr + ' (Gist: ' + cfg.gistId + ')', true);
+      return true;
+    } catch (err) {
+      setSyncUI('Sync Error', 'Status: Pull failed (' + err.message + ')', false);
+      if (!silent) showToast('Pull failed: ' + err.message);
+      return false;
+    }
+  }
+
+  function scheduleCloudPush() {
+    const cfg = loadSyncCfg();
+    if (!cfg.token || !cfg.gistId) return;
+    if (syncPushTimer) clearTimeout(syncPushTimer);
+    syncPushTimer = setTimeout(() => { pushToGist(true); }, 800);
+  }
+
+  const syncModal = document.getElementById('syncModal');
+  document.getElementById('syncBtn').addEventListener('click', () => {
+    const cfg = loadSyncCfg();
+    document.getElementById('syncTokenInput').value = cfg.token || '';
+    document.getElementById('syncGistIdInput').value = cfg.gistId || '';
+    syncModal.classList.add('open');
+  });
+  document.getElementById('syncCloseBtn').addEventListener('click', () => syncModal.classList.remove('open'));
+  document.getElementById('syncDisconnectBtn').addEventListener('click', () => {
+    saveSyncCfg({ token: '', gistId: '' });
+    document.getElementById('syncTokenInput').value = '';
+    document.getElementById('syncGistIdInput').value = '';
+    setSyncUI('Sync: Off', 'Status: Not connected (saving locally only)', false);
+    showToast('Cloud sync disconnected');
+  });
+  document.getElementById('syncPullBtn').addEventListener('click', async () => {
+    const token = document.getElementById('syncTokenInput').value.trim();
+    const gistId = document.getElementById('syncGistIdInput').value.trim();
+    if (!token || !gistId) { showToast('Enter both Token and Gist ID to pull'); return; }
+    saveSyncCfg({ token, gistId });
+    await pullFromGist(true, false);
+  });
+  document.getElementById('syncSaveBtn').addEventListener('click', async () => {
+    const token = document.getElementById('syncTokenInput').value.trim();
+    const gistId = document.getElementById('syncGistIdInput').value.trim();
+    if (!token) { showToast('Paste a GitHub token with Gist permission first'); return; }
+    saveSyncCfg({ token, gistId });
+    if (gistId) {
+      await pullFromGist(false, false);
+    } else {
+      await pushToGist(false);
+    }
+  });
+
+  // Auto-pull on startup and when returning to the tab
+  const initCfg = loadSyncCfg();
+  if (initCfg.token && initCfg.gistId) {
+    pullFromGist(false, true);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      const cfg = loadSyncCfg();
+      if (cfg.token && cfg.gistId) pullFromGist(false, true);
+    }
+  });
+
+  updateTimerUI();
+  renderAll();
+})();
+</script>
+</body>
+</html>
